@@ -7,12 +7,8 @@
 using namespace std;
 
 namespace fpn {
-
-	// ------------------------------------------------------------- State Item Queue class:
-
 	// This class handles the queues where the State Items are stored after movement with
-	// the Rift has been detected. Everytime a State Item is added, the Rendering thread
-	// will wake up, check the queue and process the latest item.
+	// the Rift has been detected.
 
 	template <typename T> class FPStateItemQueue
 	{
@@ -34,16 +30,10 @@ namespace fpn {
 			pthread_cond_destroy(&m_condv);
 		}
 
-		// ----------------------- Methods to handle FPStateItem:
-
 		void add(T item)
 		{
-			// Mutex acquires a pointer to the item to be added 
 			pthread_mutex_lock(&m_mutex);
-			// The item is added
 			m_queue.push_back(item);
-			// A signal after the item has been added is sent -> all the threads that process these items will
-			// wake up one by one
 			pthread_cond_signal(&m_condv);
 			pthread_mutex_unlock(&m_mutex);
 		}

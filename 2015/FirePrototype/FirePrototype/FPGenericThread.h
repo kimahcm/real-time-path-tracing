@@ -4,11 +4,6 @@
 #include <pthread.h>
 
 namespace fpn {
-
-	// ------------------------------------------------------------- Generic Thread class:
-
-	// This class defines the type of threads we will work with. 
-
 	class FPGenericThread
 	{
 	private:

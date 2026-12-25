@@ -2,8 +2,6 @@
 #include "FPMaxwellEntity.h"
 
 namespace fpn {
-
-	//bool MaxwellFireRenderer::stop = false;
 	MaxwellFireRenderer* MaxwellFireRenderer::m_fireRenderer = nullptr;
 
 	MaxwellFireRenderer& MaxwellFireRenderer::Instance()
@@ -27,7 +25,6 @@ namespace fpn {
 
 		m_licenseFilePath = "C:\\ProgramData\\Next Limit\\Maxwell\\licenses\\maxwell_license.lic";
 
-		// Initialize camera state variables
 		m_euler_cameraLeftEye.pitch = 0.0f;
 		m_euler_cameraLeftEye.roll = 0.0f;
 		m_euler_cameraLeftEye.yaw = 0.0f;
@@ -56,7 +53,6 @@ namespace fpn {
 		memset(time, 0, 9);
 		memset(date, 0, 12);
 
-		// Initialization of licensing system
 		int licStatus = m_scene->initLicensing(m_licenseFilePath);
 		
 		if (licStatus != 0)
@@ -74,7 +70,6 @@ namespace fpn {
 			getche();
 		}
 
-		// Read from a MXS path
 		isOk = m_scene->readMXS(sceneFilePath);
 		
 		daGetTimeAndDate(time, date);
@@ -91,8 +86,6 @@ namespace fpn {
 			getche();
 		}
 
-		// Previo 800 x 600
-		// Ahora 1024 x 1024
 		*m_cameraLeftEye = m_scene->addCamera("camara1", 1, 1.0 / 500.0, 0.036, 0.024, 100, "CIRCULAR", 30, 6, 25, 1024, 1024, 1.0);
 		if (m_cameraLeftEye == nullptr)
 		{
@@ -117,25 +110,17 @@ namespace fpn {
 		memset(time, 0, 9);
 		memset(date, 0, 12);
 
-		// Color depth for final image
 		byte depth = (byte)8;
 
 		m_scene->setPath("RENDER", imgFilePath, depth);
 		isOk = m_scene->setRenderParameter("ENGINE", sizeof(char) * 3, "RS0");
 
-		// No. if threads to render
 		dword numThreads = 2;
 		m_scene->setRenderParameter("NUM THREADS", sizeof(dword), &numThreads);
 
-		// Desired Sampling level
 		float sl = 7.0;
 		isOk = m_scene->setRenderParameter("SAMPLING LEVEL", sizeof(float), &sl);
 
-		// Interactive Mode
-		// bool t = true;
-		// m_scene->setInteractiveModeEnabled(t);
-
-		// Vamos a decirle que tarde 1 segundos
 		dword sec = 1;
 		isOk = m_scene->setRenderParameter("STOP TIME", sizeof(dword), &sec);
 
@@ -151,7 +136,6 @@ namespace fpn {
 				printf("\n [%s %s] %s", date, time, lastErr);
 			}
 
-			// Sacar esto fuera?
 			m_errorScenePath = "..\\..\\data\\errorScenes\\errorScene_";
 			m_finalerrorScenePath = m_errorScenePath + SSTR(m_time) + ext;
 
@@ -168,14 +152,12 @@ namespace fpn {
 				printf("\n [%s %s] %s", date, time, lastErr);
 			}
 
-			// Sacar esto fuera?
 			m_errorScenePath = "..\\..\\data\\errorScenes\\errorScene_";
 			m_finalerrorScenePath = m_errorScenePath + SSTR(m_time) + ext;
 
 			m_scene->writeMXS(m_finalerrorScenePath.c_str());
 			m_time++;
 
-			// Este return??
 			return -1;
 		}
 
@@ -199,13 +181,11 @@ namespace fpn {
 	{
 		if (right == true)
 		{
-			// Ojo derecho
 			UpdateAxisAngles(m_euler_cameraRightEye, quat);
 			UpdateCameraOrientation(m_euler_cameraRightEye, quat);
 		}
 		else
 		{
-			// Ojo izquierdo
 			UpdateAxisAngles(m_euler_cameraLeftEye, quat);
 			UpdateCameraOrientation(m_euler_cameraLeftEye, quat);
 		}
@@ -217,12 +197,10 @@ namespace fpn {
 
 		if (right == true)
 		{
-			// Ojo derecho
 			forward = fpn::GetForward(m_euler_cameraRightEye);
 		}
 		else
 		{
-			// Ojo izquierdo
 			forward = fpn::GetForward(m_euler_cameraLeftEye);
 		}
 
@@ -235,12 +213,10 @@ namespace fpn {
 
 		if (right == true)
 		{
-			// Ojo derecho
 			up = fpn::GetUp(m_euler_cameraRightEye);
 		}
 		else
 		{
-			// Ojo izquierdo
 			up = fpn::GetUp(m_euler_cameraLeftEye);
 		}
 

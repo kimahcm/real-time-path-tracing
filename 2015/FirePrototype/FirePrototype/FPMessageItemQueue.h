@@ -7,9 +7,6 @@
 using namespace std;
 
 namespace fpn {
-
-	// ------------------------------------------------------------- Message Item Queue class:
-
 	// This class handles the queues where the Messages after a render with Maxwell Fire has 
 	// been performed. It is a template, so in case that in the future we won't need messages
 	// but another different item, this class would continue being able to handle it
@@ -31,13 +28,9 @@ namespace fpn {
 			pthread_mutex_destroy(&m_mutex);
 		}
 
-		// ----------------------- Methods to handle FPEvent:
-
 		void add(T item)
 		{
-			// Mutex acquires a pointer to the added item
 			pthread_mutex_lock(&m_mutex);
-			// The item is added
 			m_queue.push_back(item);
 			pthread_mutex_unlock(&m_mutex);
 		}

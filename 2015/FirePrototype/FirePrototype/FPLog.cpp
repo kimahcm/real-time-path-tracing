@@ -8,7 +8,7 @@ namespace fpn {
 
 	FPLog::FPLog()
 	{
-		m_time = time(0);		// Time now
+		m_time = time(0);
 		m_timeNow = localtime(&m_time);
 
 		m_logPath = "..\\..\\data\\log\\maxwellVR_";
@@ -54,8 +54,6 @@ namespace fpn {
 		fputs("Time to update Oculus: ", file); fputs(timerrr, file);
 		fclose(file);
 
-		//delete getTimeNow;
-
 		if (file)
 			fclose(file);
 	}
@@ -83,17 +81,14 @@ namespace fpn {
 		fputs("Error MXS file can be found at: ", file); fputs(m_errorScenePath, file); fputs("\n", file);
 		if (type == 0)
 		{
-			// Right camera failed
 			fputs("Right camera failed.", file); fputs("\n", file);
 		}
 		else if (type == 1)
 		{
-			// Left camera failed
 			fputs("Left camera failed.", file); fputs("\n", file);
 		}
 		else if (type == 2)
 		{
-			// Both failed
 			fputs("Both cameras failed.", file); fputs("\n", file);
 		}
 		else
@@ -103,8 +98,6 @@ namespace fpn {
 
 		fputs("Logged at: ", file); fputs(time.c_str(), file); fputs("\n", file);
 		fclose(file);
-
-		//delete getTimeNow;
 
 		if (file)
 			fclose(file);

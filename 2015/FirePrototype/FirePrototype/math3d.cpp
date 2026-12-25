@@ -4,10 +4,6 @@
 using namespace std;
 
 namespace fpn {
-
-	// ----------------------------------------------------------------- Definition of Methods to handle Geometric operations:
-
-	// ----------------------------------------------- Vector operations:
 	Vector3D Add(Vector3D a, Vector3D b)
 	{
 		Vector3D ret;
@@ -76,7 +72,6 @@ namespace fpn {
 		return ret;
 	}
 
-	// ----------------------------------------------- Matrix operations:
 	Matrix3 Transpose(Matrix3 m)
 	{
 		Matrix3 ret;
@@ -172,13 +167,10 @@ namespace fpn {
 
 	}
 
-	// ---------------------------------------------------------------------- Quaternion operations:
 	Quaternion QuaternionFromAngleAxis(float angle, Vector3D axis)
 	{
 		Quaternion quat;
 		Vector3D axisi;
-
-		// axisi = Normalize(axis);
 
 		axisi = axis;
 
@@ -298,19 +290,16 @@ namespace fpn {
 	{
 		Matrix4 ret;
 
-		//Col 1
 		ret.m[0] = 1.0f - 2.0f*pow(q.ijk.y, 2) - 2.0f*pow(q.ijk.z, 2);
 		ret.m[4] = 2.0f*q.ijk.x*q.ijk.y - 2.0f*q.ijk.z*q.s;
 		ret.m[8] = 2.0f*q.ijk.x*q.ijk.z + 2.0f*q.ijk.y*q.s;
 		ret.m[12] = 0.0f;
 
-		//Col 2
 		ret.m[1] = 2.0f*q.ijk.x*q.ijk.y + 2.0f*q.ijk.z*q.s;
 		ret.m[5] = 1.0f - 2.0f*pow(q.ijk.x, 2) - 2.0f*pow(q.ijk.z, 2);
 		ret.m[9] = 2.0f*q.ijk.y*q.ijk.z - 2.0f*q.ijk.x*q.s;
 		ret.m[13] = 0.0f;
 
-		//Col 3
 		ret.m[2] = 2.0f*q.ijk.x*q.ijk.z - 2.0f*q.ijk.y*q.s;
 		ret.m[6] = 2.0f*q.ijk.y*q.ijk.z + 2.0f*q.ijk.x*q.s;
 		ret.m[10] = 1.0f - 2.0f*pow(q.ijk.x, 2) - 2.0f*pow(q.ijk.y, 2);
@@ -324,7 +313,6 @@ namespace fpn {
 		return ret;
 	}
 
-	// ------------------------------------------------------------------------ Precision operations:
 	float Pround(float x, int precision)
 	{
 		if (x == 0.)

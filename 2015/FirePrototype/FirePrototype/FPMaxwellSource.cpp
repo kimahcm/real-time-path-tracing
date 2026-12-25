@@ -1,8 +1,6 @@
 #include "stdafx.h"
 #include "FPMaxwellSource.h"
 
-// --------------------------------------------------------------------- Definitions for MaxwellSource.h
-
 char* monate[] = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", NULL };
 
 void  daGetTimeAndDate(char* time, char* date)

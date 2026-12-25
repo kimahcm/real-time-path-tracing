@@ -4,8 +4,6 @@
 #include "math3d.h"
 
 namespace fpn {
-
-	// Camera characterization
 	typedef struct {
 
 		float yaw;					// Rotation around the Y axis -> Heading

@@ -17,8 +17,6 @@ namespace fpn {
 	#define DTOR		0.0174532925					// degrees to radians
 	#define RTOD		57.2957795						// radians to degrees
 
-	// ---------------------------------------------------------------- Geometry defitions:
-
 	typedef struct {
 
 		double x, y, z;
@@ -53,9 +51,6 @@ namespace fpn {
 
 	} Quaternion;
 
-	// ----------------------------------------------------------------- Declaration of Methods to handle Geometric operations:
-
-	// ----------------------------------------------- Vector operations:
 	Vector3D Add(Vector3D a, Vector3D b);
 	Vector3D Substract(Vector3D a, Vector3D b);
 	Vector3D Multiply(Vector3D a, Vector3D b);
@@ -65,13 +60,11 @@ namespace fpn {
 	Vector3D CrossProduct(Vector3D a, Vector3D b);
 	double DotProduct(Vector3D a, Vector3D b);
 
-	// ----------------------------------------------- Matrix operations:
 	Matrix3 Transpose(Matrix3 m);
 	Matrix4 Transpose4(Matrix4 m);
 	Vector3D Transform(Matrix3 m, Vector3D a);
 	Matrix4 InverseOrthogonalMatrix(Matrix3 A, Vector3D t);
-	
-	// ---------------------------------------------------------------------- Quaternion operations:
+
 	Quaternion QuaternionFromAngleAxis(float angle, Vector3D axis);
 	Quaternion QuaternionFromToVectors(Vector3D from, Vector3D to);
 	Quaternion Multiply(Quaternion a, Quaternion b);
@@ -79,7 +72,6 @@ namespace fpn {
 	Vector3D RotateWithQuaternion(Vector3D a, Quaternion q);
 	Matrix4 QuaternionToMatrix4(Quaternion q);
 
-	// ---------------------------------------------------------- Precision operations:
 	float Pround(float x, int precision);
 }
 

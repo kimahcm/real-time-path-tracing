@@ -23,7 +23,6 @@ namespace fpn {
 		Cmaxwell::Ccamera* m_cameraLeftEye;
 		Cmaxwell::Ccamera* m_cameraRightEye;
 
-		// To manage cameras we need to handle certain rotation information
 		CameraEuler m_euler_cameraLeftEye;
 		CameraEuler m_euler_cameraRightEye;
 

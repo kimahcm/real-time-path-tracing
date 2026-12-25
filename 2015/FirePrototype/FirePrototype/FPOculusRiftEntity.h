@@ -47,13 +47,10 @@ namespace fpn {
 		unsigned int m_distortionCapabilities;
 		unsigned int m_hmdCapabilities;
 
-		// Tracking state
 		ovrTrackingState m_state;
 
-		// HUD
 		unsigned int m_hud;
 
-		// Imaging
 		int m_width;
 		int m_height;
 		unsigned char* m_data;
@@ -80,14 +77,11 @@ namespace fpn {
 		void UpdateBufferObject();
 		void UpdateRift(const char* imgPathRight, const char* imgPathLeft);
 
-		// ancho:800 x alto:600
 		unsigned int ConvertToGLTexture(std::string imgPath, int width, int height);
 
-		//HUD ancho:200 x alto:100
 		void DrawLoadingHud(const char* hudImgPath);
 		void dibujaCubo(float sx, float sy, float sz);
 
-		// Imaging
 		bool Resample(const std::string&, int oldWidth, int oldHeight, int newWidth, int newHeight);
 		int GetByteCount();
 		bool RewriteImage(const char* imgFilePath);

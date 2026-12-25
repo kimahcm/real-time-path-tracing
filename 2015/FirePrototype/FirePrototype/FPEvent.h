@@ -7,9 +7,6 @@
 #include <ctime>
 
 namespace fpn {
-
-	// ------------------------------------------------------------- Message Event class:
-
 	// This class handles the messages sent from the Rendering thread to the main thread, 
 	// which should be in charge of rendering to the Rift.
 	// It should send either an "Update" message to tell the main thread to change textures

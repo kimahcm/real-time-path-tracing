@@ -20,10 +20,6 @@
         ( std::ostringstream() << std::dec << x ) ).str()
 
 namespace fpn {
-
-	// Esta thread recibe la escena de maxwell, las cámaras y un objeto de estado cada vez
-	// ------------------------------------------------------------- Rendering Thread class:
-
 	// This class handles the Rendering thread to render in Maxwell Fire with the State
 	// Items that will be sent from the main thread. 
 

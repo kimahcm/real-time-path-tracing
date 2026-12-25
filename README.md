@@ -1,4 +1,4 @@
-# Real time path tracing in a headset
+# VR real-time path tracing
 
 My master's thesis for the Master in Computer Graphics, Virtual Reality and Simulation (2015), and the same program revised in 2026.
 
@@ -11,7 +11,7 @@ I developed it during an internship at Next Limit, the makers of Maxwell.
 
 | Folder | What it is |
 |---|---|
-| [`2015/`](2015) | The original source code, untouched, and the logs of its sessions |
+| [`2015/`](2015) | The original source code, with only the useless comments removed, and the logs of its sessions |
 | [`2026/`](2026) | The revision: new class model, faults corrected, tests |
 
 ## What was there

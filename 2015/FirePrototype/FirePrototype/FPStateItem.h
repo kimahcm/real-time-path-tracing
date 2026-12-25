@@ -7,9 +7,6 @@
 #include <ctime>
 
 namespace fpn {
-
-	// ------------------------------------------------------------- State Item class:
-
 	// This class handles the state item which is sent everytime the Rift is moved 
 	// to the Rendering thread, with all the information which is needed to perform
 	// new rendered images with Maxwell Fire

@@ -3,7 +3,6 @@
 #include <iostream>
 #include <fstream>
 
-//#include "Common.h"
 #include "FPImageSizeHandler.h"
 
 namespace fpn {
@@ -52,14 +51,6 @@ namespace fpn {
 			return false;
 		}
 
-		/*
-		m_data = stbi_load(imgFilePath, (int*)&oldWidth, (int*)&oldHeight, NULL, 4);
-		if (!m_data)
-		{
-			return false;
-		}*/
-
-		// Get a new buuffer to interpolate into
 		unsigned char* newData = new unsigned char[newWidth * newHeight * 3];
 
 		double scaleWidth = (double)newWidth / (double)m_width;
@@ -86,7 +77,6 @@ namespace fpn {
 		return true;
 	}
 
-	// Return the total number of bytes in the Bitmap.
 	int FPImageSizeHandler::GetByteCount()
 	{
 		return (m_width * m_height * 3);
