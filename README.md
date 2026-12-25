@@ -1,6 +1,6 @@
 # Real time path tracing in a headset
 
-My thesis for the Master in Computer Graphics, Virtual Reality and Simulation (2015), and the same program revised in 2026.
+My master's thesis for the Master in Computer Graphics, Virtual Reality and Simulation (2015), and the same program revised in 2026.
 
 The idea was to look at a path-traced scene through an Oculus Rift DK2. One thread
 follows the head and another one renders both eyes with Maxwell Fire, the interactive
@@ -142,5 +142,3 @@ viewer <licence.lic> <scene.mxs>
 
 - The `2015/` folder leaves out what is not mine or was not part of the program: SDKs,
   libraries, scenes, compiled files and an early draft.
-
-Marina Copado Martínez
