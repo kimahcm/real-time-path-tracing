@@ -1,0 +1,157 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Threading">
+      <UniqueIdentifier>{8eff9ef4-c28a-419d-8dd4-c06acd5f5656}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Queueing">
+      <UniqueIdentifier>{c34c61aa-ea8e-4c9b-a39e-580d40567e38}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="OculusRift">
+      <UniqueIdentifier>{0691fba7-fbd4-493f-ba61-d87be93a3b3d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Maxwell">
+      <UniqueIdentifier>{b39feea4-09ea-4302-9c42-55457033d3f2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Math">
+      <UniqueIdentifier>{f15904b2-6c3f-48ca-b135-d9936f34afc3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="OpenGL">
+      <UniqueIdentifier>{39174398-8545-4405-9135-2ddbc29422b7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Threading\Generic">
+      <UniqueIdentifier>{ff72df02-7994-4e9b-94a2-fae6c1bd373c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Threading\Consumer">
+      <UniqueIdentifier>{72f0dd84-2144-42d0-9a03-6e56db4bf9d6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Messsaging">
+      <UniqueIdentifier>{44079fe1-fcc9-4d92-be59-b43daf3432ab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ErrorHandler">
+      <UniqueIdentifier>{814acd08-141d-4ee5-9139-998e6ecb260d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Imaging">
+      <UniqueIdentifier>{25503b7d-5e67-4ce7-b787-500ad8d448d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Common">
+      <UniqueIdentifier>{b6466c57-acf4-4b2f-a40b-466379cfe9c0}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="ReadMe.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="stdafx.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="targetver.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="FPGenericThread.h">
+      <Filter>Threading\Generic</Filter>
+    </ClInclude>
+    <ClInclude Include="FPRenderingThread.h">
+      <Filter>Threading\Consumer</Filter>
+    </ClInclude>
+    <ClInclude Include="FPStateItem.h">
+      <Filter>Messsaging</Filter>
+    </ClInclude>
+    <ClInclude Include="math3d.h">
+      <Filter>Math</Filter>
+    </ClInclude>
+    <ClInclude Include="FPStateItemQueue.h">
+      <Filter>Queueing</Filter>
+    </ClInclude>
+    <ClInclude Include="FPMessageItemQueue.h">
+      <Filter>Queueing</Filter>
+    </ClInclude>
+    <ClInclude Include="FPEvent.h">
+      <Filter>Messsaging</Filter>
+    </ClInclude>
+    <ClInclude Include="FPOculusRiftEntity.h">
+      <Filter>OculusRift</Filter>
+    </ClInclude>
+    <ClInclude Include="FPMaxwellSource.h">
+      <Filter>Maxwell</Filter>
+    </ClInclude>
+    <ClInclude Include="FPMaxwellEntity.h">
+      <Filter>Maxwell</Filter>
+    </ClInclude>
+    <ClInclude Include="FPScreen.h">
+      <Filter>OpenGL</Filter>
+    </ClInclude>
+    <ClInclude Include="FPCamera.h">
+      <Filter>Math</Filter>
+    </ClInclude>
+    <ClInclude Include="FPLog.h">
+      <Filter>ErrorHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="FPImageSizeHandler.h">
+      <Filter>Imaging</Filter>
+    </ClInclude>
+    <ClInclude Include="Common.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="stdafx.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="FPGenericThread.cpp">
+      <Filter>Threading\Generic</Filter>
+    </ClCompile>
+    <ClCompile Include="FPStateItem.cpp">
+      <Filter>Messsaging</Filter>
+    </ClCompile>
+    <ClCompile Include="FPEvent.cpp">
+      <Filter>Messsaging</Filter>
+    </ClCompile>
+    <ClCompile Include="FPOculusRiftEntity.cpp">
+      <Filter>OculusRift</Filter>
+    </ClCompile>
+    <ClCompile Include="math3d.cpp">
+      <Filter>Math</Filter>
+    </ClCompile>
+    <ClCompile Include="FPRenderingThread.cpp">
+      <Filter>Threading\Consumer</Filter>
+    </ClCompile>
+    <ClCompile Include="FPMaxwellSource.cpp">
+      <Filter>Maxwell</Filter>
+    </ClCompile>
+    <ClCompile Include="FPMaxwellEntity.cpp">
+      <Filter>Maxwell</Filter>
+    </ClCompile>
+    <ClCompile Include="FirePrototype.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="FPScreen.cpp">
+      <Filter>OpenGL</Filter>
+    </ClCompile>
+    <ClCompile Include="FPCamera.cpp">
+      <Filter>Math</Filter>
+    </ClCompile>
+    <ClCompile Include="FPLog.cpp">
+      <Filter>ErrorHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="FPImageSizeHandler.cpp">
+      <Filter>Imaging</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram.cd" />
+    <None Include="ClassDiagram1.cd" />
+  </ItemGroup>
+</Project>

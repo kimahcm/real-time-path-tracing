@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{D284E397-4D85-4663-87AC-7D2693942D31}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>P3_Oculus</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_WINDOWS;WIN32;_CRT_SECURE_NO_WARNINGS;_DEBUG;_CONSOLE;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\lib\external\png\png++-0.2.7;$(ProjectDir)..\..\lib\external\pthreads\pthreads_2.9.1_w32_release\Pre-built.2\include;$(ProjectDir)..\..\lib\external\maxwell\maxwell_sdk_3.1.1.0\include;$(ProjectDir)..\..\lib\external\openGL\glew-1.12.0\include;$(ProjectDir)..\..\lib\external\oculus\LibOVR\Include;$(ProjectDir)..\..\lib\external\openGL\glut-3.7.6-bin;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)..\..\lib\external\pthreads\pthreads_2.9.1_w32_release\Pre-built.2\lib\x86;$(ProjectDir)..\..\lib\external\maxwell\maxwell_sdk_3.1.1.0;$(ProjectDir)..\..\lib\external\openGL\glew-1.12.0\lib\Release\Win32;$(ProjectDir)..\..\lib\external\oculus\LibOVR\Lib\Windows\Win32\Debug\VS2013;$(ProjectDir)..\..\lib\external\openGL\glut-3.7.6-bin;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>glew32.lib;glut32.lib;libovr.lib;pthreadVSE2.lib;mxcommon_32.lib;Ws2_32.lib;winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>_WINDOWS;WIN32;_CRT_SECURE_NO_WARNINGS;NDEBUG;_CONSOLE;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\lib\external\png\png++-0.2.7;$(ProjectDir)..\..\lib\external\pthreads\pthreads_2.9.1_w32_release\Pre-built.2\include;$(ProjectDir)..\..\lib\external\maxwell\maxwell_sdk_3.1.1.0\include;$(ProjectDir)..\..\lib\external\openGL\glew-1.12.0\include;$(ProjectDir)..\..\lib\external\oculus\LibOVR\Include;$(ProjectDir)..\..\lib\external\openGL\glut-3.7.6-bin;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalLibraryDirectories>$(ProjectDir)..\..\lib\external\pthreads\pthreads_2.9.1_w32_release\Pre-built.2\lib\x86;$(ProjectDir)..\..\lib\external\maxwell\maxwell_sdk_3.1.1.0;$(ProjectDir)..\..\lib\external\openGL\glew-1.12.0\lib\Release\Win32;$(ProjectDir)..\..\lib\external\oculus\LibOVR\Lib\Windows\Win32\Debug\VS2013;$(ProjectDir)..\..\lib\external\openGL\glut-3.7.6-bin;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>glew32.lib;glut32.lib;libovr.lib;pthreadVSE2.lib;mxcommon_32.lib;Ws2_32.lib;winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Text Include="ReadMe.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Common.h" />
+    <ClInclude Include="FPCamera.h" />
+    <ClInclude Include="FPEvent.h" />
+    <ClInclude Include="FPGenericThread.h" />
+    <ClInclude Include="FPImageSizeHandler.h" />
+    <ClInclude Include="FPLog.h" />
+    <ClInclude Include="FPMaxwellEntity.h" />
+    <ClInclude Include="FPMessageItemQueue.h" />
+    <ClInclude Include="FPOculusRiftEntity.h" />
+    <ClInclude Include="FPRenderingThread.h" />
+    <ClInclude Include="FPStateItem.h" />
+    <ClInclude Include="FPStateItemQueue.h" />
+    <ClInclude Include="math3d.h" />
+    <ClInclude Include="FPMaxwellSource.h" />
+    <ClInclude Include="FPScreen.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="targetver.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="FirePrototype.cpp" />
+    <ClCompile Include="FPCamera.cpp" />
+    <ClCompile Include="FPEvent.cpp" />
+    <ClCompile Include="FPGenericThread.cpp" />
+    <ClCompile Include="FPImageSizeHandler.cpp" />
+    <ClCompile Include="FPLog.cpp" />
+    <ClCompile Include="FPMaxwellEntity.cpp" />
+    <ClCompile Include="FPMaxwellSource.cpp" />
+    <ClCompile Include="FPOculusRiftEntity.cpp" />
+    <ClCompile Include="FPRenderingThread.cpp" />
+    <ClCompile Include="FPStateItem.cpp" />
+    <ClCompile Include="math3d.cpp" />
+    <ClCompile Include="FPScreen.cpp" />
+    <ClCompile Include="stdafx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram.cd" />
+    <None Include="ClassDiagram1.cd" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
