@@ -29,6 +29,13 @@ captured. The delay grew while the head moved and shrank when it rested.
 > moment when the pose was captured, in milliseconds since the program started. The delay
 > is the time of the log entry minus that moment, with a resolution of one second.
 
+The thesis already named two of the causes: poses arrived faster than they could be
+rendered, so the delay accumulated, and every image went through the disk. It proposed that
+the renderer and the headset should share memory, and the 2026 version starts from there. It
+also considered one thread per eye, and warned that the two eyes could then show different
+moments. That is why there is still a single render thread, which delivers both images
+together.
+
 ## What was wrong, and what has changed
 
 | 2015 | Consequence | 2026 |
@@ -40,7 +47,7 @@ captured. The delay grew while the head moved and shrank when it rested.
 | Turning the head was not detected, because the quaternion was rounded to whole numbers | Only moving the head asked for a new image | The angle between both orientations is measured ([`motion_detector.cpp`](2026/src/core/motion_detector.cpp)) |
 | The camera went through Euler angles, in radians, that were read as degrees | A turn of 30° moved the camera about half a degree | The quaternion of the headset is used directly ([`pose.hpp`](2026/src/core/pose.hpp)) |
 | The camera of Maxwell and the headset had different fields of view | The scene could look bigger or smaller than it was | The headset says what it needs and the film is calculated from it ([`field_of_view.hpp`](2026/src/core/field_of_view.hpp)) |
-| The right image was given to the left eye | Depth is seen inside out | Everything that belongs to an eye is asked for by its name |
+| The right image was stored in the first place, which the SDK reserves for the left eye | The code depended on the order of the eyes. In the tests of 2015 the stereo image was judged correct, and this could not be repeated | Everything that belongs to an eye is asked for by its name |
 | New textures for every image, never deleted | Memory grew during the session | One texture per eye, updated in place |
 | LibOVR was started after OpenGL | The SDK asks for the opposite | It is started first |
 
