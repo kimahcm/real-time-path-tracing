@@ -4,52 +4,49 @@ My master's thesis for the Master in Computer Graphics, Virtual Reality and Simu
 
 The idea was to look at a path-traced scene through an Oculus Rift DK2. One thread
 follows the head and another one renders both eyes with Maxwell Fire, the interactive
-engine of Maxwell Render. The difficulty is that the head moves much faster than the
-renderer can answer.
+engine of Maxwell Render. The problem it studies is how a renderer that
+needs time can answer to a head that does not wait.
 
 I developed it during an internship at Next Limit, the makers of Maxwell.
 
 | Folder | What it is |
 |---|---|
 | [`2015/`](2015) | The original source code, with only the useless comments removed, and the logs of its sessions |
-| [`2026/`](2026) | The revision: new class model, faults corrected, tests |
+| [`2026/`](2026) | The revision: new class model, newest pose first, tests |
 
-## What was there
+## How it worked in 2015
 
 ```
 head pose → queue of poses → Maxwell (right eye 1 s, left eye 1 s) → two PNG files → queue of messages → textures
 ```
 
-The images arrived, but late. The logs show it. In the session of
+The whole chain worked, from the head to the image in front of each eye. The logs kept its
+times: in the session of
 [`maxwellVR_22_8_115_3_11_52.log`](2015/data/log/maxwellVR_22_8_115_3_11_52.log) each
 pair of images reached the headset between 4 and 23 seconds after its pose had been
 captured. The delay grew while the head moved and shrank when it rested.
 
-> The logs call their figure "Time to update Oculus", but it is not a delay. It is the
-> moment when the pose was captured, in milliseconds since the program started. The delay
-> is the time of the log entry minus that moment, with a resolution of one second.
-
-The thesis already named two of the causes: poses arrived faster than they could be
+The thesis identified the two main causes: poses arrived faster than they could be
 rendered, so the delay accumulated, and every image went through the disk. It proposed that
 the renderer and the headset should share memory, and the 2026 version starts from there. It
 also considered one thread per eye, and warned that the two eyes could then show different
 moments. That is why there is still a single render thread, which delivers both images
 together.
 
-## What was wrong, and what has changed
+## What has changed, and why
 
-| 2015 | Consequence | 2026 |
+| 2015 | 2026 | Why |
 |---|---|---|
-| Every pose went into a queue, and the oldest was rendered first | The delay grew with every movement | Only the latest pose counts ([`latest.hpp`](2026/src/core/latest.hpp)) |
-| The render could not be interrupted: `renderState` always returned `true` | One fixed second per eye, even if the head had already moved | It stops when there is a newer pose ([`maxwell_session.cpp`](2026/src/rendering/maxwell_session.cpp)) |
-| The images went from one thread to the other as PNG files | Disk access and decoding for every image | They are read from the memory of the renderer |
-| Timewarp received the current pose instead of the one the image was rendered from | There was nothing for it to correct | Each pair of images travels with its own pose ([`stereo_frame.hpp`](2026/src/core/stereo_frame.hpp)) |
-| Turning the head was not detected, because the quaternion was rounded to whole numbers | Only moving the head asked for a new image | The angle between both orientations is measured ([`motion_detector.cpp`](2026/src/core/motion_detector.cpp)) |
-| The camera went through Euler angles, in radians, that were read as degrees | A turn of 30° moved the camera about half a degree | The quaternion of the headset is used directly ([`pose.hpp`](2026/src/core/pose.hpp)) |
-| The camera of Maxwell and the headset had different fields of view | The scene could look bigger or smaller than it was | The headset says what it needs and the film is calculated from it ([`field_of_view.hpp`](2026/src/core/field_of_view.hpp)) |
-| The right image was stored in the first place, which the SDK reserves for the left eye | The code depended on the order of the eyes. In the tests of 2015 the stereo image was judged correct, and this could not be repeated | Everything that belongs to an eye is asked for by its name |
-| New textures for every image, never deleted | Memory grew during the session | One texture per eye, updated in place |
-| LibOVR was started after OpenGL | The SDK asks for the opposite | It is started first |
+| Every pose went into a queue and was rendered in order | Only the latest pose counts ([`latest.hpp`](2026/src/core/latest.hpp)) | The image answers to where the head is now |
+| One fixed second of render per eye | The render stops when there is a newer pose ([`maxwell_session.cpp`](2026/src/rendering/maxwell_session.cpp)) | No time is spent on a position that the head has already left |
+| The images went from one thread to the other as PNG files | They are read from the memory of the renderer | The disk is no longer in the way, as the thesis proposed |
+| Timewarp received the current pose | Each pair of images travels with the pose it was rendered from ([`stereo_frame.hpp`](2026/src/core/stereo_frame.hpp)) | Timewarp can correct the difference between the two |
+| Only moving the head asked for a new image, because the quaternion was rounded to whole numbers | The angle between both orientations is measured ([`motion_detector.cpp`](2026/src/core/motion_detector.cpp)) | Turning the head asks for a new image too |
+| The camera went through Euler angles, in radians that were read as degrees | The quaternion of the headset is used directly ([`pose.hpp`](2026/src/core/pose.hpp)) | If the head turns 30°, so does the camera |
+| Maxwell and the headset had different fields of view | The headset says what it needs and the film is calculated from it ([`field_of_view.hpp`](2026/src/core/field_of_view.hpp)) | The scene is seen at its real size |
+| The eyes were told apart by their order | Everything that belongs to an eye is asked for by its name | The code does not depend on that order |
+| New textures for every image | One texture per eye, updated in place | Memory stays constant during the session |
+| LibOVR was started after OpenGL | It is started first | It is the order that the SDK asks for |
 
 ### The domain model
 
@@ -59,9 +56,8 @@ What the program is about, before any class. The ends without a number are one.
 
 ### The class model
 
-In 2015 two singletons did almost everything, and the rest were global variables. Now each
-class has one job, and what does not depend on any SDK is on its own, so that it can be
-tested.
+The version of 2015 was built around two singletons. Now each class has one job, and what
+does not depend on any SDK is on its own, so that it can be tested.
 
 | Folder | Classes | Depends on |
 |---|---|---|
@@ -127,13 +123,13 @@ ctest --test-dir build
 
 `latest` also passes under ThreadSanitizer.
 
-## What has not been checked
+## Status
 
-- **The application has not been run.** It needs Windows, a Rift DK2 and a Maxwell licence.
-  It has been compiled, without linking, against the headers of the original SDKs. For the
-  same reason there are no new timings.
-- **The thresholds and the quality steps** are first values. They have to be tuned with the
-  headset on.
+- **2015:** run on a Rift DK2, during the thesis.
+- **2026:** the core passes its tests on any system. The application compiles against the
+  headers of the original SDKs. It has not been linked or run yet: that needs Windows, a
+  Rift DK2 and a Maxwell licence, so there are no new timings.
+- **Next step:** to tune the thresholds and the quality steps with the headset on.
 
 ## Building the application
 
